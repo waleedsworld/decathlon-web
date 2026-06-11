@@ -28,6 +28,9 @@ sprinkle of vanilla JavaScript that loads in a blink.
   `tel:` link, and "Register Now" jumps straight to the Google Form.
 - **🖼️ Self-hosted assets** — banners and the crest live in the repo, so the site doesn't break if a
   third-party image host goes down.
+- **🧪 Built-in A/B testing** — a dependency-free harness (`js/ab-testing.js`) that assigns sticky
+  variants, swaps CTA copy right in the markup, and emits exposure/conversion events you can wire to
+  any analytics backend. See [Running experiments](#-running-experiments) below.
 
 ![Searchable schedule](docs/media/schedule-search.png)
 
@@ -107,6 +110,56 @@ decathlon-web/
 - **Vanilla JavaScript** (zero build step) for the countdown, live search, scroll-spy and mobile nav.
 - **jQuery + Owl Carousel** for the hero and sponsors sliders (bundled locally).
 - **Google Fonts** — Oswald (headlines) & Rubik (body).
+
+---
+
+## 🧪 Running experiments
+
+The site ships with a tiny, dependency-free A/B harness in `js/ab-testing.js`. It assigns each
+visitor a **sticky** variant (persisted in `localStorage`, split deterministically so buckets stay
+balanced), applies the winning copy straight in the DOM, and fires events you can forward anywhere.
+
+**Declarative — no JavaScript needed.** Opt an element into an experiment with data attributes:
+
+```html
+<a href="/register"
+   data-ab-exp="hero_cta_copy"
+   data-ab-text-control="Join Us"
+   data-ab-text-bold="Claim Your Spot"
+   data-ab-goal="register">Join Us</a>
+```
+
+The harness reads the visitor's variant for `hero_cta_copy`, swaps the text to the matching
+`data-ab-text-<variant>` value, records an **exposure**, and (because `data-ab-goal` is set) records a
+**conversion** when the element is clicked. Besides `text`, you can vary `html`, `href` and `class`
+(`data-ab-html-*`, `data-ab-href-*`, `data-ab-class-*`).
+
+**Define splits** (optional — otherwise a 50/50 `control`/`variant` split is inferred) via a global
+before the script loads:
+
+```html
+<script>
+  window.AB_CONFIG = { experiments: {
+    hero_cta_copy: { variants: [{ id: "control", weight: 1 }, { id: "bold", weight: 1 }] }
+  } };
+</script>
+<script src="js/ab-testing.js"></script>
+```
+
+**Read variants / fire goals / collect data in code:**
+
+```js
+if (AB.variant("hero_cta_copy") === "bold") { /* ... */ }
+AB.track("newsletter_signup", { plan: "pro" });   // custom goal
+AB.on(function (evt) { myAnalytics(evt.name, evt.data); }); // every exposure/conversion
+```
+
+Every event is also pushed onto `window.abDataLayer` and dispatched as an `ab:event` CustomEvent, so
+wiring it to GA, Plausible or your own endpoint is a one-liner. Handy QA switches: append
+`?ab_debug=1` to log events to the console, or `?ab_reset=1` to clear this browser's assignments.
+
+The homepage runs two live examples: `hero_cta_copy` on the banner buttons and `register_cta_copy` on
+the closing registration button.
 
 ---
 

@@ -1,6 +1,13 @@
 /* JTI Decathlon — enhancement layer (hand-built additions on top of the base theme) */
 
-html { scroll-behavior: smooth; }
+/* The site is intentionally dark; tell the UA so form fields, autofill and
+   scrollbars render with dark-aware styling instead of a jarring light default. */
+:root { color-scheme: dark; }
+
+/* Smooth anchor scrolling — but only for visitors who haven't asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
 /* Offset anchored sections so the sticky header doesn't cover their titles */
 :target { scroll-margin-top: 120px; }
 #about, #schedule, #contact, #home { scroll-margin-top: 120px; }
@@ -63,7 +70,7 @@ html { scroll-behavior: smooth; }
     color: #fff;
     box-shadow: none;
 }
-.schedule-search .form-control::placeholder { color: #777; }
+.schedule-search .form-control::placeholder { color: #9a9a9a; opacity: 1; }
 .schedule-card { transition: opacity .2s ease, transform .2s ease; }
 .schedule-card .bg-dark { transition: transform .25s ease, box-shadow .25s ease; }
 .schedule-card .bg-dark:hover {
@@ -103,3 +110,72 @@ mark.hl { background: var(--bs-primary, #FB5B21); color: #111; padding: 0 2px; b
     padding: 0 !important;
 }
 .back-to-top i { line-height: 46px; }
+
+/* ==========================================================================
+   Accessibility polish
+   ========================================================================== */
+
+/* Visible keyboard-focus indicator for every interactive element. The base
+   theme sets `outline: none` on the nav pills, which silently strips the focus
+   ring for keyboard and switch users — this restores a clear, high-contrast
+   ring on focus-visible only, so mouse clicks stay clean. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.btn:focus-visible,
+.nav-link:focus-visible,
+.navbar-toggler:focus-visible,
+.carousel-control-prev:focus-visible,
+.carousel-control-next:focus-visible,
+.bg-dark .nav-pills .nav-item a.nav-link:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* The search field itself has no border/box-shadow, so show the ring on its
+   rounded wrapper when the input inside receives keyboard focus. */
+.schedule-search:focus-within {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+}
+.schedule-search .form-control:focus-visible { outline: none; }
+
+/* Give the skip-to-content link a home when tabbed to. */
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -3rem;
+    z-index: 2000;
+    background: var(--bs-primary, #FB5B21);
+    color: #111;
+    padding: .6rem 1.1rem;
+    border-radius: 0 0 .4rem .4rem;
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: top .2s ease;
+}
+.skip-link:focus { top: 0; color: #111; }
+
+/* ==========================================================================
+   Respect "reduce motion" — neutralise carousels, hovers, pulses and the
+   smooth-scroll animation for anyone who has asked the OS for less movement.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+        scroll-behavior: auto !important;
+    }
+    .countdown-box:hover,
+    .schedule-card .bg-dark:hover,
+    .team-item:hover img { transform: none !important; }
+    .countdown-live .cd-num { animation: none !important; }
+}

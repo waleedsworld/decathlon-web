@@ -2,6 +2,15 @@
 
 > *Four days. Ten-plus sports. One trophy that everybody wants.*
 
+<p align="center">
+  <a href="https://decathlon-web.pages.dev/"><img alt="Live site" src="https://img.shields.io/badge/live-decathlon--web.pages.dev-FB5B21?style=for-the-badge&logo=cloudflarepages&logoColor=white"></a>
+  <img alt="Built with HTML5" src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white">
+  <img alt="Bootstrap 5" src="https://img.shields.io/badge/Bootstrap%205-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white">
+  <img alt="Vanilla JS" src="https://img.shields.io/badge/Vanilla%20JS-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black">
+  <img alt="No build step" src="https://img.shields.io/badge/build-none%20required-2ea44f?style=for-the-badge">
+  <a href="#-license"><img alt="License CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-blue?style=for-the-badge"></a>
+</p>
+
 This is the official web home of **JTI Decathlon**, the annual inter-house sports festival at
 **LGS Johar Town International** (Lahore). It's a fast, static, dependency-light site that shows off
 the line-up, counts down to kick-off, lets visitors search the schedule, and funnels teams straight
@@ -9,6 +18,16 @@ to the registration form. No frameworks, no build step, no drama — just clean 
 sprinkle of vanilla JavaScript that loads in a blink.
 
 ![JTI Decathlon hero](docs/media/hero-desktop.png)
+
+---
+
+## 🎬 Live demo
+
+![JTI Decathlon walkthrough](assets/demo.gif)
+
+*(The committed `assets/demo.gif` is a placeholder — replace it with a short screen recording;
+see [`assets/README.md`](assets/README.md).) Prefer the real thing?*
+**▶️ [decathlon-web.pages.dev](https://decathlon-web.pages.dev/)** — deployed on Cloudflare Pages.
 
 ---
 
@@ -80,6 +99,21 @@ Visit **http://localhost:5409/** in your browser. That's it — you're looking a
 
 ---
 
+## 🕹️ Usage
+
+Once the site is up, here's what each interactive bit does and how to drive it:
+
+| Feature | How to use it | Where it lives |
+| --- | --- | --- |
+| **Countdown** | Loads automatically; reads `data-target` on `#countdown` | `index.html`, `js/app.js` |
+| **Schedule search** | Type a sport into the search box — results filter + highlight live across all day-tabs | `index.html`, `js/app.js` |
+| **Day tabs** | Click a day to jump the timetable to it | `index.html` |
+| **Register** | "Register Now" opens the team Google Form in a new tab | `index.html` |
+| **Mobile menu** | Tap the hamburger; it auto-closes after you pick a link | `js/app.js` |
+| **Scroll-spy nav** | Just scroll — the active nav item tracks your position | Bootstrap `data-bs-spy` |
+
+---
+
 ## 🗂️ Project structure
 
 ```
@@ -96,8 +130,35 @@ decathlon-web/
 ├── lib/                # Owl Carousel, easing, waypoints, counterup
 ├── sports/             # Standalone "Sports categories" sub-page
 ├── about.html · class.html · team.html · …   # Extra content pages
+├── assets/             # demo.gif (README animation) + notes
 └── docs/media/         # Screenshots used in this README
 ```
+
+---
+
+## 🏗️ Architecture
+
+There is no server and no bundler — the browser is the entire runtime. The flow is deliberately flat:
+
+```
+Browser
+  │
+  ├─▶ index.html ──▶ css/{bootstrap,style,app}.css   (layout → theme → enhancements)
+  │                └▶ js/main.js  (Owl Carousel, counters, back-to-top)
+  │                └▶ js/app.js   (countdown • live schedule search • scroll-spy • mobile nav)
+  │
+  ├─▶ sports/index.html            (standalone "categories" sub-site)
+  └─▶ about · team · class · …     (static content pages)
+```
+
+**Design principles**
+
+- **Progressive enhancement** — the markup is meaningful on its own; `app.js` layers on the
+  countdown, search and nav behaviour without blocking first paint.
+- **Local-first assets** — Bootstrap, jQuery and Owl Carousel are bundled under `lib/`/`css/`, and
+  banners live in `img/`, so the site keeps working if a CDN or image host goes down.
+- **Zero build** — what's in the repo is exactly what ships; deploys are a static file copy to
+  Cloudflare Pages.
 
 ---
 
@@ -122,15 +183,26 @@ decathlon-web/
 
 ---
 
-## 🌐 Live site
+## 📸 Screenshots
 
-**▶️ [decathlon-web.pages.dev](https://decathlon-web.pages.dev/)** — deployed on Cloudflare Pages.
+| Desktop | Mobile |
+| --- | --- |
+| ![Full desktop](docs/media/full-desktop.png) | ![Full mobile](docs/media/full-mobile.png) |
+| ![Countdown](docs/media/countdown.png) | ![Schedule](docs/media/schedule.png) |
 
 ---
 
-## 📜 Credits
+## 📜 License
+
+The base HTML template is provided by **HTML Codex** under a
+**Creative Commons Attribution 4.0 International (CC BY 4.0)** license — see [`LICENSE.txt`](LICENSE.txt).
+Custom code, copy and the event branding in this repository were built for LGS Johar Town International.
+Photography and event branding © their respective owners.
+
+---
+
+## 🙌 Credits
 
 Designed and built by **Waleed Ajmal** for LGS Johar Town International.
-Photography and event branding © their respective owners.
 
 Now go pick a sport and register — the arena's waiting. 🏅

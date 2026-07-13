@@ -124,7 +124,7 @@ decathlon-web/
 
 ## 🌐 Live site
 
-> Deployed on Cloudflare Pages — link added here once it's live.
+**▶️ [decathlon-web.pages.dev](https://decathlon-web.pages.dev/)** — deployed on Cloudflare Pages.
 
 ---
 

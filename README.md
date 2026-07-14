@@ -3,7 +3,7 @@
 > *Four days. Ten-plus sports. One trophy that everybody wants.*
 
 <p align="center">
-  <a href="https://decathlon-web.pages.dev/"><img alt="Live site" src="https://img.shields.io/badge/live-decathlon--web.pages.dev-FB5B21?style=for-the-badge&logo=cloudflarepages&logoColor=white"></a>
+  <img alt="Live demo status" src="https://img.shields.io/badge/live%20demo-deploying%20soon-FB5B21?style=for-the-badge">
   <img alt="Built with HTML5" src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white">
   <img alt="Bootstrap 5" src="https://img.shields.io/badge/Bootstrap%205-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white">
   <img alt="Vanilla JS" src="https://img.shields.io/badge/Vanilla%20JS-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black">
@@ -19,7 +19,7 @@ sprinkle of vanilla JavaScript that loads in a blink.
 
 ![JTI Decathlon hero](docs/media/hero-desktop.png)
 
-## 🎬 Take a look
+## 🎬 Live demo
 
 A quick tour of the site — hero carousel, live countdown, about section and the full four-day
 schedule, all in one scroll:
@@ -30,15 +30,8 @@ Prefer a still? Here's the landing page in full resolution:
 
 ![JTI Decathlon landing page](assets/screenshot.png)
 
----
-
-## 🎬 Live demo
-
-![JTI Decathlon walkthrough](assets/demo.gif)
-
-*(The committed `assets/demo.gif` is a placeholder — replace it with a short screen recording;
-see [`assets/README.md`](assets/README.md).) Prefer the real thing?*
-**▶️ [decathlon-web.pages.dev](https://decathlon-web.pages.dev/)** — deployed on Cloudflare Pages.
+> **Hosted demo:** deploying soon — for now, clone the repo and run it locally (see
+> [Getting it running](#-getting-it-running-beginner-friendly-promise) below).
 
 ---
 
@@ -176,8 +169,8 @@ Browser
   countdown, search and nav behaviour without blocking first paint.
 - **Local-first assets** — Bootstrap, jQuery and Owl Carousel are bundled under `lib/`/`css/`, and
   banners live in `img/`, so the site keeps working if a CDN or image host goes down.
-- **Zero build** — what's in the repo is exactly what ships; deploys are a static file copy to
-  Cloudflare Pages.
+- **Zero build** — what's in the repo is exactly what ships; deploying is just a static file copy to
+  any static host (GitHub Pages, Netlify, Cloudflare Pages, or a plain web server).
 
 ---
 

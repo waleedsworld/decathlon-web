@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /i.html
+
+Sitemap: https://decathlon-web.pages.dev/sitemap.xml

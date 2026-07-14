@@ -1,0 +1,22 @@
+# Cloudflare Pages headers — caching + baseline security
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+# Long-lived, content-stable assets
+/img/*
+  Cache-Control: public, max-age=31536000, immutable
+/lib/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Styles & scripts — refreshed roughly weekly
+/css/*
+  Cache-Control: public, max-age=604800
+/js/*
+  Cache-Control: public, max-age=604800
+
+# HTML — always revalidate so content stays fresh
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate

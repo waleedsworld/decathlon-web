@@ -179,3 +179,64 @@ textarea:focus-visible,
     .team-item:hover img { transform: none !important; }
     .countdown-live .cd-num { animation: none !important; }
 }
+/* ---- Schedule watchlist (star toggle on each card) ---- */
+.schedule-card .bg-dark.has-fav { position: relative; }
+.fav-toggle {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    line-height: 1;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .06);
+    color: #9a9a9a;
+    cursor: pointer;
+    transition: color .2s ease, background .2s ease, transform .15s ease;
+}
+.fav-toggle:hover { background: rgba(251, 91, 33, .18); color: var(--bs-primary, #FB5B21); }
+.fav-toggle:active { transform: scale(.9); }
+.fav-toggle.is-on { color: var(--bs-primary, #FB5B21); }
+.fav-toggle i { font-size: 1.05rem; vertical-align: middle; }
+.fav-toggle:focus-visible { outline: 2px solid var(--bs-primary, #FB5B21); outline-offset: 2px; }
+
+/* ---- "My Watchlist" filter chip ---- */
+.fav-filter { text-align: center; }
+.btn-fav-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .45rem 1.1rem;
+    border: 1px solid #444;
+    border-radius: 50rem;
+    background: transparent;
+    color: #bbb;
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    cursor: pointer;
+    transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+.btn-fav-filter:hover { color: #fff; border-color: var(--bs-primary, #FB5B21); }
+.btn-fav-filter.is-active {
+    background: var(--bs-primary, #FB5B21);
+    border-color: var(--bs-primary, #FB5B21);
+    color: #111;
+}
+.btn-fav-filter .bi { color: var(--bs-primary, #FB5B21); }
+.btn-fav-filter.is-active .bi { color: #111; }
+.btn-fav-filter .fav-count {
+    display: inline-block;
+    min-width: 1.4em;
+    padding: 0 .35em;
+    border-radius: 50rem;
+    background: rgba(255, 255, 255, .12);
+    font-size: .72rem;
+    line-height: 1.5;
+}
+.btn-fav-filter.is-active .fav-count { background: rgba(0, 0, 0, .2); }
+
+/* ---- Add-to-calendar button (countdown band) ---- */
+.add-to-cal { text-transform: uppercase; letter-spacing: .04em; font-size: .82rem; }

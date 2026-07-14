@@ -20,6 +20,11 @@ sprinkle of vanilla JavaScript that loads in a blink.
 - **🔎 Searchable schedule** — start typing (`futsal`, `cricket`, `swimming`…) and the four-day
   timetable filters instantly, matches get highlighted, and results surface across every day-tab at
   once so nothing hides behind a tab.
+- **⭐ Personal watchlist** — tap the star on any sport to save it, then flip the *"My Watchlist"*
+  toggle to see just your picks. Choices are remembered in your browser (`localStorage`), so they
+  stick around across reloads and return visits — no login, no backend.
+- **🗓️ Add to Calendar** — one tap downloads a standard `.ics` invite for the opening ceremony that
+  drops straight into Apple Calendar, Google Calendar or Outlook. It disappears once the games begin.
 - **📅 Four-day timetable** — every sport, round, venue and final, laid out day by day.
 - **📱 Genuinely mobile-first** — sticky nav, a hamburger menu that closes itself after you tap, and
   layouts that behave from a 390px phone up to an ultra-wide monitor.
@@ -91,10 +96,10 @@ decathlon-web/
 ├── css/
 │   ├── bootstrap.min.css   # Base grid + components
 │   ├── style.css           # Theme (colours, typography)
-│   └── app.css             # ✨ Hand-built enhancements (countdown, search, mobile polish)
+│   └── app.css             # ✨ Hand-built enhancements (countdown, search, watchlist, mobile polish)
 ├── js/
 │   ├── main.js             # Carousel, back-to-top, counters
-│   └── app.js              # ✨ Countdown, schedule search, scroll-spy, mobile-nav
+│   └── app.js              # ✨ Countdown, search, watchlist, add-to-calendar, scroll-spy, mobile-nav
 ├── img/                # Banners, crest, favicon (self-hosted)
 ├── lib/                # Owl Carousel, easing, waypoints, counterup
 ├── sports/             # Standalone "Sports categories" sub-page

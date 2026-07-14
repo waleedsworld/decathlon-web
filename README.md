@@ -10,6 +10,17 @@ sprinkle of vanilla JavaScript that loads in a blink.
 
 ![JTI Decathlon hero](docs/media/hero-desktop.png)
 
+## 🎬 Take a look
+
+A quick tour of the site — hero carousel, live countdown, about section and the full four-day
+schedule, all in one scroll:
+
+![JTI Decathlon site demo](assets/demo.gif)
+
+Prefer a still? Here's the landing page in full resolution:
+
+![JTI Decathlon landing page](assets/screenshot.png)
+
 ---
 
 ## ✨ What's inside

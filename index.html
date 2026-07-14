@@ -43,6 +43,7 @@
 </head>
 
 <body data-bs-spy="scroll" data-bs-target="#navbarCollapse" data-bs-offset="120" tabindex="0">
+    <a href="#home" class="skip-link">Skip to content</a>
     <!-- Header Start -->
     <div class="container-fluid bg-dark px-0 sticky-top">
         <div class="row gx-0">
@@ -188,7 +189,7 @@
         <div class="row gx-5" >
             <div class="col-lg-5 mb-5 mb-lg-0" style="min-height: 500px;" id="about">
                 <div class="position-relative h-100">
-                    <img class="position-absolute w-100 h-100 rounded" src="img/jti-logo.png" alt="JTI Decathlon crest" style="object-fit: contain;">
+                    <img class="position-absolute w-100 h-100 rounded" src="img/jti-logo.png" alt="JTI Decathlon crest" loading="lazy" decoding="async" style="object-fit: contain;">
                 </div>
             </div>
             <div class="col-lg-7">
@@ -227,8 +228,9 @@
             <h1 class="display-3 text-uppercase mb-0">All Sports</h1>
         </div>
         <div class="text-center mb-4">
-            <div class="schedule-search d-inline-flex align-items-center">
-                <i class="bi bi-search text-primary me-2"></i>
+            <div class="schedule-search d-inline-flex align-items-center" role="search">
+                <i class="bi bi-search text-primary me-2" aria-hidden="true"></i>
+                <label for="scheduleSearch" class="visually-hidden">Search sports</label>
                 <input type="search" id="scheduleSearch" class="form-control" placeholder="Search a sport, e.g. futsal, cricket, swimming…" aria-label="Search sports">
             </div>
         </div>
@@ -247,7 +249,7 @@
                     <a class="nav-link rounded-pill text-white" data-bs-toggle="pill" href="#tab-4">10th &amp; 11th February</a>
                 </li>
             </ul>
-            <p class="text-secondary d-none" id="noResults">No sports match your search &mdash; try another keyword.</p>
+            <p class="text-secondary d-none" id="noResults" role="status" aria-live="polite">No sports match your search &mdash; try another keyword.</p>
             <div class="tab-content">
                 <div id="tab-1" class="tab-pane fade show p-0 active">
                     <div class="row g-5">
@@ -420,7 +422,7 @@
         <div class="row g-0">
             <div class="col-lg-6" style="min-height: 500px;">
                 <div class="position-relative h-100">
-                    <img class="position-absolute w-100 h-100" src="img/testimonial.jpg" alt="Sports action" style="object-fit: cover;">
+                    <img class="position-absolute w-100 h-100" src="img/testimonial.jpg" alt="Sports action" loading="lazy" decoding="async" style="object-fit: cover;">
                 </div>
             </div>
             <div class="col-lg-6 bg-dark p-5">
@@ -432,7 +434,7 @@
                     <div class="testimonial-item">
                         <p class="fs-4 fw-normal text-light mb-4"><i class="fa fa-quote-left text-primary me-3"></i>Backing young athletes is backing the future. JTI Decathlon brings the whole community together, and we are proud to power the energy on and off the field.</p>
                         <div class="d-flex align-items-center">
-                            <img class="img-fluid rounded-circle" src="img/testimonial-1.jpg" alt="Sponsor">
+                            <img class="img-fluid rounded-circle" src="img/testimonial-1.jpg" alt="Sponsor" loading="lazy" decoding="async">
                             <div class="ps-4">
                                 <h5 class="text-uppercase text-light">Community Partner</h5>
                                 <span class="text-uppercase text-secondary">Official Sponsor</span>
@@ -442,7 +444,7 @@
                     <div class="testimonial-item">
                         <p class="fs-4 fw-normal text-light mb-4"><i class="fa fa-quote-left text-primary me-3"></i>Want your brand in front of hundreds of students, families and alumni? Sponsor JTI Decathlon '24 and be part of the loudest sports week of the year.</p>
                         <div class="d-flex align-items-center">
-                            <img class="img-fluid rounded-circle" src="img/testimonial-2.jpg" alt="Sponsor">
+                            <img class="img-fluid rounded-circle" src="img/testimonial-2.jpg" alt="Sponsor" loading="lazy" decoding="async">
                             <div class="ps-4">
                                 <h5 class="text-uppercase text-light">Become a Sponsor</h5>
                                 <span class="text-uppercase text-secondary">Get in touch</span>
